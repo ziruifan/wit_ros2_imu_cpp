@@ -11,7 +11,7 @@ Publishes `sensor_msgs/Imu` and a custom `imu_msg/ImuData` message that adds rol
 | `rclcpp` | ROS 2 C++ client library |
 | `rclcpp_components` | Composable node support |
 | `sensor_msgs` | `sensor_msgs/Imu` message |
-| `imu_msg` | Custom message (`imu_msg/ImuData`) — built alongside this package |
+| [`imu_msg`](https://github.com/ziruifan/imu_msg) | Custom message (`imu_msg/ImuData`), must to be cloned and built alongside this package |
 
 No external (non-ROS) libraries are required; serial I/O uses POSIX `termios` directly.
 
