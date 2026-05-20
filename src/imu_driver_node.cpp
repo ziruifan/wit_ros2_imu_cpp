@@ -422,9 +422,8 @@ void ImuDriverNode::publishImu()
 
   imu_pub_->publish(imu_msg);
 
-  auto rpy_msg    = imu_msg::msg::ImuData{};
-  rpy_msg.header  = imu_msg.header;
-  rpy_msg.imu     = imu_msg;
+  auto rpy_msg  = imu_msg::msg::ImuData{};
+  rpy_msg.imu   = imu_msg;
   rpy_msg.roll    = roll  / kDegToRad;
   rpy_msg.pitch   = pitch / kDegToRad;
   rpy_msg.yaw     = yaw   / kDegToRad;
