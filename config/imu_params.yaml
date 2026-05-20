@@ -1,0 +1,19 @@
+imu_driver:
+  ros__parameters:
+    # Serial port device path
+    port: /dev/imu_usb
+
+    # Baud rate (4800, 9600, 19200, 38400, 57600, 115200, 230400, 460800, 921600)
+    baudrate: 9600
+
+    # Protocol type: TTL_STD | TTL_HIGH | CAN_STD | CAN_HIGH | RS485_STD | RS485_HIGH
+    protocol: TTL_STD
+
+    # RS-485 Modbus device address (decimal). Default 0x50 = 80
+    modbusID: 80
+
+    # TF frame ID stamped on all published messages
+    frame_id: imu_link
+
+    # Print IMU data to the terminal at 10 Hz (default: false)
+    print_data: false
