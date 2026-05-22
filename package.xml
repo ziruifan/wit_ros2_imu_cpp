@@ -3,7 +3,7 @@
 <package format="3">
   <name>wit_ros2_imu_cpp</name>
   <version>0.0.0</version>
-  <description>C++ ROS 2 driver node for WIT Motion IMU sensors over serial (TTL, CAN, RS485), publishes sensor_msgs/Imu and ImuData with Euler angles.</description>
+  <description>C++ ROS 2 driver node for WIT Motion IMU sensors over serial (TTL, CAN, RS485), publishes sensor_msgs/Imu and geometry_msgs/Vector3 with Euler angles.</description>
   <maintainer email="fanzirui@yahoo.com">Fan Zirui</maintainer>
   <license>MIT</license>
 
@@ -12,7 +12,7 @@
   <depend>rclcpp</depend>
   <depend>rclcpp_components</depend>
   <depend>sensor_msgs</depend>
-  <depend>imu_msg</depend>
+  <depend>geometry_msgs</depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>

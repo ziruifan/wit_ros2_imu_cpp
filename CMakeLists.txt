@@ -9,7 +9,7 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rclcpp_components REQUIRED)
 find_package(sensor_msgs REQUIRED)
-find_package(imu_msg REQUIRED)
+find_package(geometry_msgs REQUIRED)
 
 # ── Component library ────────────────────────────────────────────────────────
 add_library(${PROJECT_NAME}_component SHARED
@@ -26,7 +26,7 @@ ament_target_dependencies(${PROJECT_NAME}_component
   rclcpp
   rclcpp_components
   sensor_msgs
-  imu_msg
+  geometry_msgs
 )
 
 # Registers the component plugin AND generates a standalone executable.

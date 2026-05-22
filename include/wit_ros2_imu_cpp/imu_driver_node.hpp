@@ -5,9 +5,9 @@
 #include <string>
 #include <vector>
 
-#include "imu_msg/msg/imu_data.hpp"
 #include "rclcpp/rclcpp.hpp"
 #include "sensor_msgs/msg/imu.hpp"
+#include "geometry_msgs/msg/vector3.hpp"
 
 namespace wit_ros2_imu_cpp {
 
@@ -52,8 +52,8 @@ private:
   uint8_t current_request_addr_{0};
 
   // ROS interfaces
-  rclcpp::Publisher<sensor_msgs::msg::Imu>::SharedPtr     imu_pub_;
-  rclcpp::Publisher<imu_msg::msg::ImuData>::SharedPtr      imu_rpy_pub_;
+  rclcpp::Publisher<sensor_msgs::msg::Imu>::SharedPtr          imu_pub_;
+  rclcpp::Publisher<geometry_msgs::msg::Vector3>::SharedPtr    imu_rpy_pub_;
   rclcpp::TimerBase::SharedPtr                             timer_;
   rclcpp::TimerBase::SharedPtr                             print_timer_;
 

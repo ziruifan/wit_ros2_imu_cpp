@@ -2,7 +2,7 @@
 
 C++ ROS 2 driver for [WIT Motion](https://witmotion.com) IMU sensors connected over serial (TTL, CAN bridge, or RS-485).
 
-Publishes `sensor_msgs/Imu` and a custom `imu_msg/ImuData` message that adds roll/pitch/yaw Euler angles. Supports all six WIT protocol variants across standard and high-precision firmware.
+Publishes `sensor_msgs/Imu` for full IMU data and `geometry_msgs/Vector3` for roll/pitch/yaw Euler angles in degrees. Supports all six WIT protocol variants across standard and high-precision firmware.
 
 ## Dependencies
 
@@ -11,7 +11,7 @@ Publishes `sensor_msgs/Imu` and a custom `imu_msg/ImuData` message that adds rol
 | `rclcpp` | ROS 2 C++ client library |
 | `rclcpp_components` | Composable node support |
 | `sensor_msgs` | `sensor_msgs/Imu` message |
-| [`imu_msg`](https://github.com/ziruifan/imu_msg) | Custom message (`imu_msg/ImuData`), must to be cloned and built alongside this package |
+| `geometry_msgs` | `geometry_msgs/Vector3` message |
 
 No external (non-ROS) libraries are required; serial I/O uses POSIX `termios` directly.
 
@@ -19,7 +19,7 @@ No external (non-ROS) libraries are required; serial I/O uses POSIX `termios` di
 
 ```bash
 cd ~/ros2_ws
-colcon build --packages-select imu_msg wit_ros2_imu_cpp
+colcon build --packages-select wit_ros2_imu_cpp
 source install/setup.bash
 ```
 
@@ -71,7 +71,7 @@ All parameters can be set in the YAML config file (`config/imu_params.yaml`) or 
 | `baudrate` | int | `9600` | Baud rate. Supported: 4800, 9600, 19200, 38400, 57600, 115200, 230400, 460800, 921600 |
 | `protocol` | string | `TTL_STD` | Protocol variant (see table below) |
 | `modbusID` | int | `80` (0x50) | RS-485 Modbus device address. Only used with `RS485_*` protocols |
-| `frame_id` | string | `imu_link` | TF frame ID stamped on all published messages |
+| `frame_id` | string | `imu_link` | TF frame ID stamped on published IMU messages |
 | `print_data` | bool | `false` | Print sensor readings to the terminal at 10 Hz |
 
 ### Protocol variants
@@ -90,7 +90,7 @@ All parameters can be set in the YAML config file (`config/imu_params.yaml`) or 
 | Topic | Type | Description |
 |---|---|---|
 | `imu/data` | `sensor_msgs/Imu` | Linear acceleration (m/s²), angular velocity (rad/s), orientation quaternion |
-| `imu/ImuDataWithRPY` | `imu_msg/ImuData` | Same as above plus roll/pitch/yaw in degrees |
+| `imu/rpy` | `geometry_msgs/Vector3` | Roll (x), pitch (y), yaw (z) in degrees |
 
 Topics are published under the node namespace when one is set (e.g. `/imu_front/imu/data`).
 

@@ -71,7 +71,7 @@ ImuDriverNode::ImuDriverNode(const rclcpp::NodeOptions & options)
   openSerial();
 
   imu_pub_     = create_publisher<sensor_msgs::msg::Imu>("imu/data", 10);
-  imu_rpy_pub_ = create_publisher<imu_msg::msg::ImuData>("imu/ImuDataWithRPY", 10);
+  imu_rpy_pub_ = create_publisher<geometry_msgs::msg::Vector3>("imu/rpy", 10);
 
   timer_ = create_wall_timer(
     std::chrono::milliseconds(1),
@@ -422,11 +422,10 @@ void ImuDriverNode::publishImu()
 
   imu_pub_->publish(imu_msg);
 
-  auto rpy_msg  = imu_msg::msg::ImuData{};
-  rpy_msg.imu   = imu_msg;
-  rpy_msg.roll    = roll  / kDegToRad;
-  rpy_msg.pitch   = pitch / kDegToRad;
-  rpy_msg.yaw     = yaw   / kDegToRad;
+  auto rpy_msg = geometry_msgs::msg::Vector3{};
+  rpy_msg.x    = roll  / kDegToRad;
+  rpy_msg.y    = pitch / kDegToRad;
+  rpy_msg.z    = yaw   / kDegToRad;
 
   imu_rpy_pub_->publish(rpy_msg);
 }
